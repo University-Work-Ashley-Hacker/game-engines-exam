@@ -1,4 +1,4 @@
-# Final Project Check In
+# Game Engines Exam
 
 # Controls
 ### Keyboard
@@ -23,6 +23,7 @@ Allows for global signals since you cannot have static signals. When enemies die
 Speaking of the WaveManager. This class handles spawning groups of enemies and moving them. It also keeps track of how many enemies are left and emits wave_beat when completed. The GameManager listens for this signal and starts a new round of a higher difficulty after the current one is completed.
 
 ## Factory
+Centralized class that handles spawning logic so other classes don't have to.
 Spawning bullets and enemies are both handled in the InvaderFactory class.
 
 ## Observer
@@ -32,11 +33,15 @@ The main use of Observers in this project is through signals, especially the Sig
 
 
 ## State
-State machine was used to handle the player's state.
+A state machine was used to handle the player's state.
+
+<img width="436" height="489" alt="2026_12_18-18:20:11" src="https://github.com/user-attachments/assets/27f576c3-0872-442a-b89a-b0e62624debe" />
+
 
 ## Object Pooling
 Instead of creating and destroying bullets, they are retrieved from an object pool that is held under the InvaderFactory Node.
 
+<img width="777" height="355" alt="2026_12_04-21:33:52" src="https://github.com/user-attachments/assets/c5dbda3b-9a62-4a7c-91f3-50bd5c82cc9a" />
 
 ## Dirty Flag
 Dirty flag was used to shrink the size of the wave formation if all the enemies on the left or right side died. This way all the enemies will move ALL THE WAY to the screen bounds instead of stopping earlier because of a column that has no enemies left. There are also 2 dirty flags used in this operation. Determining whether it should collapse the left or right side is stored in a dirty flag bool and then it will collapse them if necessary.
@@ -60,7 +65,6 @@ Helpful addon that saves time
 Helpful for development
 https://github.com/limbonaut/limbo_console
 
-
 ## References
 https://github.com/NickHatBoecker/nhb_functions_on_the_fly
 https://github.com/limbonaut/limbo_console
@@ -71,3 +75,7 @@ ObjectPool2D and PooledObject2D scripts
 dev_block.gd
 
 all components in the common/components/core folder come from old projects
+
+Steamhappy from https://store.steampowered.com/
+
+Some of my explanation graphics were also taken from older projects for this course
