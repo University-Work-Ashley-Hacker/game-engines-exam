@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c2f8j6ry6mu26"]
+
+[ext_resource type="Texture2D" uid="uid://bardea13ks6tf" path="res://entities/bullet/bullet.png" id="1_2kyv7"]
+[ext_resource type="Script" uid="uid://ctgag67axr20l" path="res://entities/bullet/bullet.gd" id="1_25cl0"]
+[ext_resource type="Script" uid="uid://cpqris6g4mav5" path="res://common/components/core/hitbox_component_2d.gd" id="2_5h0jh"]
+[ext_resource type="Script" uid="uid://db5bkie8hvadi" path="res://common/components/core/stat_component.gd" id="4_b4ffb"]
+[ext_resource type="Script" uid="uid://daaq4a6h5amsb" path="res://common/classes/pooled_object.gd" id="5_b4ffb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7x0ag"]
+radius = 16.03122
+
+[node name="Bullet" type="Node2D" unique_id=1581828304 node_paths=PackedStringArray("stat_component", "hitbox_component_2d", "pooled_object_2d")]
+script = ExtResource("1_25cl0")
+stat_component = NodePath("Management/StatComponent")
+hitbox_component_2d = NodePath("Collision/HitboxComponent2D")
+pooled_object_2d = NodePath("Management/PooledObject2D")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1660014276]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=1469129867]
+texture = ExtResource("1_2kyv7")
+
+[node name="Collision" type="Node2D" parent="." unique_id=790762566]
+
+[node name="HitboxComponent2D" type="Area2D" parent="Collision" unique_id=1570264629]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("2_5h0jh")
+damage = 1
+active = true
+metadata/_custom_type_script = "uid://cpqris6g4mav5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HitboxComponent2D" unique_id=1595875013]
+shape = SubResource("CircleShape2D_7x0ag")
+
+[node name="Management" type="Node" parent="." unique_id=1470264051]
+
+[node name="StatComponent" type="Node" parent="Management" unique_id=774890792]
+unique_name_in_owner = true
+script = ExtResource("4_b4ffb")
+stats = {
+"health": 10,
+"max_health": 10,
+"move_speed": 800.0
+}
+metadata/_custom_type_script = "uid://db5bkie8hvadi"
+
+[node name="PooledObject2D" type="Node2D" parent="Management" unique_id=1952547835 node_paths=PackedStringArray("actor")]
+unique_name_in_owner = true
+script = ExtResource("5_b4ffb")
+actor = NodePath("../..")
