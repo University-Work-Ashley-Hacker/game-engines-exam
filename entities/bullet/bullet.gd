@@ -25,4 +25,6 @@ func _return_to_pool_logic() -> void:
 	position = Vector2.ZERO
 
 func _retrieved_from_pool_logic() -> void:
+	await tree_entered
+	await get_tree().process_frame
 	hitbox_component_2d.active = true
