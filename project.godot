@@ -21,6 +21,7 @@ config/icon="uid://bq2fll0mnkdym"
 LimboConsole="*uid://dyxornv8vwibg"
 GameManager="*uid://bcendq2a55xxf"
 SignalBus="*uid://dqgvm127u6478"
+WaveManager="*uid://bv2wqr5xc4npw"
 
 [display]
 
