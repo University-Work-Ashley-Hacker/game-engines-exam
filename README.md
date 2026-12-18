@@ -27,19 +27,21 @@ Centralized class that handles spawning logic so other classes don't have to.
 Spawning bullets and enemies are both handled in the InvaderFactory class.
 
 ## Observer
+Only performs logic when it observes a different class's signal. Decouples logic from the source. Player takes damage -> Hud updates to indicate.
 The main use of Observers in this project is through signals, especially the SignalBus.
 
 <img width="1536" height="823" alt="BikeController_Signal" src="https://github.com/user-attachments/assets/7d598342-a122-483c-8877-6731abf1023a" />
 
 
 ## State
+State is all the information and parameters stored for an object and the logic that should be preformed based on that information. It can be global state, often used in GameManagers, or Local state used in Finite State Machines or Behavior Trees.
 A state machine was used to handle the player's state.
 
 <img width="436" height="489" alt="2026_12_18-18:20:11" src="https://github.com/user-attachments/assets/27f576c3-0872-442a-b89a-b0e62624debe" />
 
-
 ## Object Pooling
-Instead of creating and destroying bullets, they are retrieved from an object pool that is held under the InvaderFactory Node.
+Save resources by reusing objects instead of creating and destroying them over and over.
+In this project bullets are retrieved from an object pool that is held under the InvaderFactory Node.
 
 <img width="777" height="355" alt="2026_12_04-21:33:52" src="https://github.com/user-attachments/assets/c5dbda3b-9a62-4a7c-91f3-50bd5c82cc9a" />
 
