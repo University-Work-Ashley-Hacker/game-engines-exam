@@ -22,10 +22,11 @@ func _ready() -> void:
 	_move_speed = stat_component.stats.move_speed
 
 func Enter() -> void:
-	move_timer.timeout.connect(change_dir)
+	pass
+	#move_timer.timeout.connect(change_dir)
 
 func Exit() -> void:
-	move_timer.timeout.disconnect(change_dir)
+	pass
 
 func Update(_delta : float) -> void:
 	pass

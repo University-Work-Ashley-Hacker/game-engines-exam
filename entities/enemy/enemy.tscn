@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://bcboryn08nea3"]
 
+[ext_resource type="Script" uid="uid://cp0ctytj836up" path="res://entities/enemy/enemy.gd" id="1_61ikd"]
 [ext_resource type="Texture2D" uid="uid://bq2fll0mnkdym" path="res://misc/SteamHappy.png" id="1_ksmh7"]
 [ext_resource type="Script" uid="uid://db5bkie8hvadi" path="res://common/components/core/stat_component.gd" id="2_3fvr7"]
 [ext_resource type="Script" uid="uid://cpqris6g4mav5" path="res://common/components/core/hitbox_component_2d.gd" id="2_61ikd"]
+[ext_resource type="Script" uid="uid://ohndxl0y81dc" path="res://common/components/core/hurtbox_component_2d.gd" id="2_721x4"]
 [ext_resource type="Script" uid="uid://dhmfg2xmqyv2c" path="res://common/components/core/health_component.gd" id="3_dt443"]
-[ext_resource type="Script" uid="uid://blxosrchr56fn" path="res://common/statemachine/state_machine.gd" id="4_dt443"]
-[ext_resource type="Script" uid="uid://mxj7mj8jicbc" path="res://entities/enemy/states/enemy_default.gd" id="5_4wwj3"]
-[ext_resource type="Script" uid="uid://c6s2w5b5wnb0d" path="res://entities/enemy/states/enemy_idle.gd" id="5_d50e0"]
+[ext_resource type="Script" uid="uid://he23rfxvjpw3" path="res://common/components/core/death_component.gd" id="6_eaj7m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tir2s"]
 radius = 64.0
 
-[node name="Actor" type="CharacterBody2D" unique_id=1554465795]
+[node name="Enemy" type="CharacterBody2D" unique_id=1554465795 node_paths=PackedStringArray("death_component")]
 collision_layer = 4
+script = ExtResource("1_61ikd")
+death_component = NodePath("Management/DeathComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=434818230]
 shape = SubResource("CircleShape2D_tir2s")
@@ -26,7 +28,17 @@ texture = ExtResource("1_ksmh7")
 
 [node name="Collision" type="Node2D" parent="." unique_id=1152756181]
 
-[node name="HitboxComponent2D" type="Area2D" parent="Collision" unique_id=1417580952]
+[node name="HurtboxComponent2D" type="Area2D" parent="Collision" unique_id=1564141723 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("2_721x4")
+health_component = NodePath("../../Management/HealthComponent")
+metadata/_custom_type_script = "uid://ohndxl0y81dc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HurtboxComponent2D" unique_id=1656102544]
+shape = SubResource("CircleShape2D_tir2s")
+
+[node name="HurtboxComponent2D2" type="Area2D" parent="Collision" unique_id=873546862]
 collision_layer = 8
 collision_mask = 8
 script = ExtResource("2_61ikd")
@@ -34,7 +46,7 @@ damage = 1
 active = true
 metadata/_custom_type_script = "uid://cpqris6g4mav5"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HitboxComponent2D" unique_id=1347137]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HurtboxComponent2D2" unique_id=1524960874]
 shape = SubResource("CircleShape2D_tir2s")
 
 [node name="Management" type="Node" parent="." unique_id=1413539185]
@@ -55,20 +67,8 @@ script = ExtResource("3_dt443")
 stat_component = NodePath("../StatComponent")
 metadata/_custom_type_script = "uid://dhmfg2xmqyv2c"
 
-[node name="FSM" type="Node" parent="." unique_id=171519292 node_paths=PackedStringArray("initial_state")]
-script = ExtResource("4_dt443")
-initial_state = NodePath("Default")
-
-[node name="Idle" type="Node" parent="FSM" unique_id=441440331]
-script = ExtResource("5_d50e0")
-
-[node name="Default" type="Node" parent="FSM" unique_id=944773037 node_paths=PackedStringArray("actor", "move_timer", "stat_component", "health_component", "sprite_2d")]
-script = ExtResource("5_4wwj3")
+[node name="DeathComponent" type="Node" parent="Management" unique_id=1913015705 node_paths=PackedStringArray("actor", "health_component")]
+script = ExtResource("6_eaj7m")
 actor = NodePath("../..")
-move_timer = NodePath("MoveTimer")
-stat_component = NodePath("../../Management/StatComponent")
-health_component = NodePath("../../Management/HealthComponent")
-sprite_2d = NodePath("../../Visuals/Sprite2D")
-
-[node name="MoveTimer" type="Timer" parent="FSM/Default" unique_id=277632435]
-autostart = true
+destroy_on_death = true
+health_component = NodePath("../HealthComponent")

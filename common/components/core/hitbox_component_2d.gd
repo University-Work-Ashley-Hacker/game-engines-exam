@@ -32,6 +32,8 @@ func _setup_collisions() -> void:
 	set_collision_mask_value(1, false)
 
 func _on_collision(area: Area2D) -> void:
+	if area.get_parent() == get_parent(): return
+	
 	if not area.is_in_group(HurtboxComponent2D.HURTBOX_GROUP):
 		collide_no_damage.emit()
 		return
