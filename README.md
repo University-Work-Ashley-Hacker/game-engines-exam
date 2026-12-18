@@ -1,75 +1,83 @@
-# Final Project Check In
-
-## [Presentation](https://docs.google.com/presentation/d/1wJySNxxwHRNrD9u5XxsOslaOUAUXDfgxWIykb0W2pcE/edit?usp=sharing)
-
-In order to connect a controller to a character, you have to press the button labelled Start below.
+# Game Engines Exam
 
 # Controls
 ### Keyboard
 Left - A
 Right - D
-Bubble - S
-Jump - W
-Start - LShift
-### Controller
-Movement - Left Stick
-Bubble - West Button
-Jump - South Button
-Start - Start Button
-
-# Improvements
-The BubbleFactory from before now takes advantage of an ObjectPool.
-There is a new SignalBus autoload Singleton.
-
-I added sprites and behaviour to the enemies using State Machines, and generally improved the gameplay experience (although it is still quite barebones).
-
+Shoot - Z
 
 # Explanation
-## Optimization Design Patterns
+## Overview
+<img width="1563" height="1370" alt="overview" src="https://github.com/user-attachments/assets/f3889d88-95ff-41c0-ac01-cbc933e7d0df" />
 
-I used an ObjectPool for the creation of bubbles. It's likely doesn't improve performance but it's there. I already discussed why that is on Lab Activity 9 (i believe). It ended up being more annoying that it needed to be since Godot does not have a global enable/disable the same way Unity does. This means when you remove something from the pool you need to show() it, enable all collisions, reset all timers, etc. Specifically re-enabling timers was giving me some trouble since I was connecting the before_retrieved_from_pool signal to start the timer in _ready(). But it would call the signal before it was connected because of the ordering in the code. I ended up adding all pooled objects to the tree and then instantly removing them, so it calls the _ready() function first and connects the signal before it's emitted. I will not testify that after doing object pooling twice in Godot it just does not seem worth it. Mayhaps I should have done dirty_flag instead but thats so boring...
-<img width="777" height="355" alt="2026_12_04-21:33:52" src="https://github.com/user-attachments/assets/239536bf-d329-4fec-aaeb-0a0acdb59124" />
+## Singleton
+A single static class that can be references anywhere. This project has 3 different Singletons.
 
+#### GameManager
+Handles game flow, and Entity Management, has a direct connection to the BulletObjectPool
 
+#### SignalBus
+Allows for global signals since you cannot have static signals. When enemies die they emit a signal from here that the WaveManager is listening for.
+
+#### WaveManager
+Speaking of the WaveManager. This class handles spawning groups of enemies and moving them. It also keeps track of how many enemies are left and emits wave_beat when completed. The GameManager listens for this signal and starts a new round of a higher difficulty after the current one is completed.
+
+## Factory
+Centralized class that handles spawning logic so other classes don't have to.
+Spawning bullets and enemies are both handled in the InvaderFactory class.
 
 ## Observer
-You saw my big long rant about the observer pattern in [my presentation](https://docs.google.com/presentation/d/1wJySNxxwHRNrD9u5XxsOslaOUAUXDfgxWIykb0W2pcE/edit?usp=sharing) (unless you are KC cuz you weren't there). My observer stuff in this project is the general use of Signals but especially as SignalBus autoload singleton that is used to essentially mimic static delegates. Instead of calling a signal locally it can be called through the SignalBus so that ANYTHING throughout the project can listen in on that signal. This was used for tracking the score when pickups were collected 
-<img width="1024" height="548" alt="BikeController_Signal" src="https://github.com/user-attachments/assets/cb6ff396-20ee-4ed4-99ce-3652caeb1b62" />
+Only performs logic when it observes a different class's signal. Decouples logic from the source. Player takes damage -> Hud updates to indicate.
+The main use of Observers in this project is through signals, especially the SignalBus.
+
+<img width="1536" height="823" alt="BikeController_Signal" src="https://github.com/user-attachments/assets/7d598342-a122-483c-8877-6731abf1023a" />
+
 
 ## State
-Data the describes an object’s current condition. I used state machines to handle object level state.
-<img width="1012" height="890" alt="playerstatemachine" src="https://github.com/user-attachments/assets/0b228a63-c397-41e0-8165-509455698cf0" />
+State is all the information and parameters stored for an object and the logic that should be preformed based on that information. It can be global state, often used in GameManagers, or Local state used in Finite State Machines or Behavior Trees.
+A state machine was used to handle the player's state.
 
-I made some changes to the enemy state machine because I realized it didn't make sense to split up the moving and falling logic when they could easily be handled in a 'Default' state.
+<img width="436" height="489" alt="2026_12_18-18:20:11" src="https://github.com/user-attachments/assets/27f576c3-0872-442a-b89a-b0e62624debe" />
 
-<img width="2338" height="890" alt="StateMachineChanges" src="https://github.com/user-attachments/assets/94e0ec53-d5c9-4118-b183-a57b5d2209e6" />
+## Object Pooling
+Save resources by reusing objects instead of creating and destroying them over and over.
+In this project bullets are retrieved from an object pool that is held under the InvaderFactory Node.
 
+<img width="777" height="355" alt="2026_12_04-21:33:52" src="https://github.com/user-attachments/assets/c5dbda3b-9a62-4a7c-91f3-50bd5c82cc9a" />
 
-## Performance Profiling
-### Before
+## Dirty Flag
+Dirty flag was used to shrink the size of the wave formation if all the enemies on the left or right side died. This way all the enemies will move ALL THE WAY to the screen bounds instead of stopping earlier because of a column that has no enemies left. There are also 2 dirty flags used in this operation. Determining whether it should collapse the left or right side is stored in a dirty flag bool and then it will collapse them if necessary.
 
-You can see exactly where I started just spamming bubbles quite easily on this screen
-<img width="1000" height="867" alt="2026_12_04-21:38:41" src="https://github.com/user-attachments/assets/440f4a86-4ac6-49f2-8af0-1ddf6aec309d" />
+Check the _redraw_bounds() function in the WaveManager to see how it works, and the _move_wave() function to see the Dirty Flag
 
+## Plugins
+My game has 3 different plugins.
+#### SceneBuilder
+Created by me, it automatically creates nodes that follow this format.
 
-### After 
+<img width="286" height="257" alt="scenebuilder" src="https://github.com/user-attachments/assets/ac152f71-51b5-4aa4-a758-749bd12cd01b" />
 
-Smaller graph indicating that performance was overall Improved by object pooling... Maybe
-<img width="1025" height="871" alt="2026_12_04-21:40:38" src="https://github.com/user-attachments/assets/f73e6da7-3e6d-46d2-b7d8-efe5cd40e453" />
+I've gone over it a few times already since this was a plugin I created in a lab ages ago but I do use it every single time I work in Godot now.
 
+#### NHB Functions on the fly
+https://github.com/NickHatBoecker/nhb_functions_on_the_fly
+Helpful addon that saves time
 
-Do with this information what you will
-There's a lot of different variables that can affect this so I don't know how totally accurate it is. I could sit here and lie and say LOOK HOW MUCH SMALLER THE SECOND GRAPH IS THAT MEANS IT IS BETTER!! But I'm pretty sure most of the performance hit comes from the physics_process AKA handling the physics between bubbles. I probably just talked myself out of some points but Idc I'd rather be honest.
+#### LimboConsole
+Helpful for development
+https://github.com/limbonaut/limbo_console
 
+## References
+https://github.com/NickHatBoecker/nhb_functions_on_the_fly
+https://github.com/limbonaut/limbo_console
 
-# Third party assets & AI Acknowledgement
-## Third party assets 
-I used sprites directly from bubble bobble downloaded from the Spriters Resource
-https://www.spriters-resource.com/playstation/bubblebobblealsofeaturingrainbowislands/asset/615215/
-https://www.spriters-resource.com/custom_edited/bubblebobblecustoms/asset/178750/
+#### Old code from old projects
+State Machine and State scripts
+ObjectPool2D and PooledObject2D scripts
+dev_block.gd
 
-## AI Acknowledgement
-I used AI a little to help debug code that wasn't working. For example with the Object Pooling for the bubbles I was having an issue where the bubble wouldn't fully reset when being pulled from the pool. It gave me a few solutions I could try but all code I implemented was written by myself taking suggestions and advice where applicable. No Generated Images, Audio, or Code were used in this project.
+all components in the common/components/core folder come from old projects
 
-## Time is money
-I probably could've done a better job on this project. The lack of time I had this week plus the quickly written midterm code made it kinda annoying to extend. It wasn't impossible by any means but like when I was interfacing with the bubbles that already existed in the project I thought about how much better the whole bubbling system could be if I had written it in more than 10 minutes.
+Steamhappy from https://store.steampowered.com/
+
+Some of my explanation graphics were also taken from older projects for this course
