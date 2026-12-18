@@ -11,7 +11,8 @@ Shoot - Z
 <img width="1563" height="1370" alt="overview" src="https://github.com/user-attachments/assets/f3889d88-95ff-41c0-ac01-cbc933e7d0df" />
 
 ## Singleton
-This project has 3 different Singletons.
+A single static class that can be references anywhere. This project has 3 different Singletons.
+
 #### GameManager
 Handles game flow, and Entity Management, has a direct connection to the BulletObjectPool
 
@@ -46,7 +47,9 @@ Check the _redraw_bounds() function in the WaveManager to see how it works, and 
 My game has 3 different plugins.
 #### SceneBuilder
 Created by me, it automatically creates nodes that follow this format.
+
 <img width="286" height="257" alt="scenebuilder" src="https://github.com/user-attachments/assets/ac152f71-51b5-4aa4-a758-749bd12cd01b" />
+
 I've gone over it a few times already since this was a plugin I created in a lab ages ago but I do use it every single time I work in Godot now.
 
 #### NHB Functions on the fly
@@ -61,3 +64,10 @@ https://github.com/limbonaut/limbo_console
 ## References
 https://github.com/NickHatBoecker/nhb_functions_on_the_fly
 https://github.com/limbonaut/limbo_console
+
+#### Old code from old projects
+State Machine and State scripts
+ObjectPool2D and PooledObject2D scripts
+dev_block.gd
+
+all components in the common/components/core folder come from old projects
