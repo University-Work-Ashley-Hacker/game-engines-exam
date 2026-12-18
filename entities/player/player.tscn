@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://tqsk384jcouo"]
+
+[ext_resource type="Script" uid="uid://bd3h5uivxcgly" path="res://entities/player/player.gd" id="1_qiwj3"]
+[ext_resource type="Texture2D" uid="uid://bq2fll0mnkdym" path="res://misc/SteamHappy.png" id="1_symyc"]
+[ext_resource type="Script" uid="uid://db5bkie8hvadi" path="res://common/components/core/stat_component.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://ohndxl0y81dc" path="res://common/components/core/hurtbox_component_2d.gd" id="3_7thud"]
+[ext_resource type="Script" uid="uid://dhmfg2xmqyv2c" path="res://common/components/core/health_component.gd" id="3_bls4j"]
+[ext_resource type="Script" uid="uid://blxosrchr56fn" path="res://common/statemachine/state_machine.gd" id="4_8fjmc"]
+[ext_resource type="Script" uid="uid://dluanmnho0f7h" path="res://entities/player/movement/top_down_movement_controller.gd" id="5_bectd"]
+[ext_resource type="Script" uid="uid://bfkpro07u2bxs" path="res://entities/player/states/player_idle.gd" id="5_qiwj3"]
+[ext_resource type="Script" uid="uid://qq30xaly3gnn" path="res://entities/player/states/player_default.gd" id="6_26q78"]
+[ext_resource type="Script" uid="uid://bs3dwpb3tdfqn" path="res://entities/player/movement/side_scroller_movement_controller.gd" id="6_wvtmh"]
+[ext_resource type="Script" uid="uid://dpghea24ts1gj" path="res://entities/player/states/player_dead.gd" id="10_wvtmh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7x0ag"]
+radius = 64.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1777977744]
+collision_layer = 2
+script = ExtResource("1_qiwj3")
+metadata/_edit_vertical_guides_ = [-133.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=527411363]
+shape = SubResource("CircleShape2D_7x0ag")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=888126930]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=905737838]
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("1_symyc")
+
+[node name="Collision" type="Node2D" parent="." unique_id=433790740]
+
+[node name="HurtboxComponent2D" type="Area2D" parent="Collision" unique_id=1345196374 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("3_7thud")
+health_component = NodePath("../../Management/HealthComponent")
+metadata/_custom_type_script = "uid://ohndxl0y81dc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HurtboxComponent2D" unique_id=110450]
+shape = SubResource("CircleShape2D_7x0ag")
+
+[node name="Management" type="Node" parent="." unique_id=998829955]
+
+[node name="StatComponent" type="Node" parent="Management" unique_id=888853851]
+unique_name_in_owner = true
+script = ExtResource("2_sglur")
+stats = {
+"health": 1,
+"jump_height": 800.0,
+"max_health": 1,
+"move_speed": 800.0
+}
+metadata/_custom_type_script = "uid://db5bkie8hvadi"
+
+[node name="HealthComponent" type="Node" parent="Management" unique_id=1224304990 node_paths=PackedStringArray("stat_component")]
+unique_name_in_owner = true
+script = ExtResource("3_bls4j")
+stat_component = NodePath("../StatComponent")
+metadata/_custom_type_script = "uid://dhmfg2xmqyv2c"
+
+[node name="TopDownMovementController" type="Node" parent="Management" unique_id=105349618 node_paths=PackedStringArray("player", "stat_component")]
+script = ExtResource("5_bectd")
+player = NodePath("../..")
+stat_component = NodePath("../StatComponent")
+enabled = false
+
+[node name="SideScrollerMovementController" type="Node" parent="Management" unique_id=2044745585 node_paths=PackedStringArray("player", "stat_component")]
+script = ExtResource("6_wvtmh")
+player = NodePath("../..")
+stat_component = NodePath("../StatComponent")
+enabled = false
+
+[node name="FSM" type="Node" parent="." unique_id=945333973 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_8fjmc")
+initial_state = NodePath("Default")
+
+[node name="Idle" type="Node" parent="FSM" unique_id=1882130844]
+script = ExtResource("5_qiwj3")
+
+[node name="Default" type="Node" parent="FSM" unique_id=932410073 node_paths=PackedStringArray("player", "movement_controller", "health_component")]
+script = ExtResource("6_26q78")
+player = NodePath("../..")
+movement_controller = NodePath("../../Management/SideScrollerMovementController")
+health_component = NodePath("../../Management/HealthComponent")
+
+[node name="Dead" type="Node" parent="FSM" unique_id=1281466207 node_paths=PackedStringArray("player")]
+script = ExtResource("10_wvtmh")
+player = NodePath("../..")
