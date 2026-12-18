@@ -41,6 +41,9 @@ metadata/_custom_type_script = "uid://ohndxl0y81dc"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/HurtboxComponent2D" unique_id=110450]
 shape = SubResource("CircleShape2D_7x0ag")
 
+[node name="ShootPos" type="Marker2D" parent="Collision" unique_id=1464604461]
+position = Vector2(0, -98)
+
 [node name="Management" type="Node" parent="." unique_id=998829955]
 
 [node name="StatComponent" type="Node" parent="Management" unique_id=888853851]
@@ -79,11 +82,12 @@ initial_state = NodePath("Default")
 [node name="Idle" type="Node" parent="FSM" unique_id=1882130844]
 script = ExtResource("5_qiwj3")
 
-[node name="Default" type="Node" parent="FSM" unique_id=932410073 node_paths=PackedStringArray("player", "movement_controller", "health_component")]
+[node name="Default" type="Node" parent="FSM" unique_id=932410073 node_paths=PackedStringArray("player", "movement_controller", "health_component", "shoot_pos")]
 script = ExtResource("6_26q78")
 player = NodePath("../..")
 movement_controller = NodePath("../../Management/SideScrollerMovementController")
 health_component = NodePath("../../Management/HealthComponent")
+shoot_pos = NodePath("../../Collision/ShootPos")
 
 [node name="Dead" type="Node" parent="FSM" unique_id=1281466207 node_paths=PackedStringArray("player")]
 script = ExtResource("10_wvtmh")

@@ -27,10 +27,10 @@ func _on_enable_state_changed(state: bool) -> void:
 		player.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 		 
 
-func _input(event: InputEvent) -> void:
-	if not enabled: return
-	if event.is_action_pressed("up"):
-		_jump()
+#func _input(event: InputEvent) -> void:
+	#if not enabled: return
+	#if event.is_action_pressed("up"):
+		#_jump()
 
 
 func _physics_process(delta: float) -> void:
